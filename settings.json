@@ -1,0 +1,9 @@
+{
+  "effect": "star",
+  "density": 40,
+  "trailLen": 18,
+  "size": 1,
+  "rainbow": true,
+  "clickFx": true,
+  "penetrate": true
+}

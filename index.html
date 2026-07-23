@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 标题需与 package.json window.title / MouseBridge --title 保持一致，便于按标题找窗口 -->
+  <title>Mouse Effect Tool</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* 强制页面透明，避免默认白底遮挡桌面 */
+    html, body {
+      background: transparent !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- 全屏特效画布 -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- 设置面板：默认隐藏，通过托盘打开；打开时会临时关闭鼠标穿透 -->
+  <div id="panel" class="panel hidden">
+    <header class="panel-header">
+      <h1>鼠标特效</h1>
+      <button id="btn-close-panel" class="icon-btn" title="关闭面板">x</button>
+    </header>
+
+    <section class="panel-section">
+      <label>特效类型</label>
+      <div class="effect-grid" id="effect-list"></div>
+    </section>
+
+    <section class="panel-section">
+      <label>粒子数量 <span id="density-val">40</span></label>
+      <input type="range" id="density" min="10" max="120" value="40" />
+    </section>
+
+    <section class="panel-section">
+      <label>拖尾长度 <span id="trail-val">18</span></label>
+      <input type="range" id="trail" min="4" max="40" value="18" />
+    </section>
+
+    <section class="panel-section">
+      <label>特效大小 <span id="size-val">1.0</span></label>
+      <input type="range" id="size" min="5" max="25" value="10" />
+    </section>
+
+    <section class="panel-section row">
+      <label class="check">
+        <input type="checkbox" id="rainbow" checked />
+        彩虹变色
+      </label>
+      <label class="check">
+        <input type="checkbox" id="click-fx" checked />
+        点击波纹
+      </label>
+    </section>
+
+    <section class="panel-section">
+      <label class="check">
+        <input type="checkbox" id="penetrate" checked />
+        鼠标穿透（点击可作用到下层窗口）
+      </label>
+    </section>
+
+    <footer class="panel-footer">
+      <p>设置会自动保存，下次启动直接生效</p>
+      <p>点击托盘图标可打开/关闭本面板</p>
+      <button id="btn-quit" class="danger">退出</button>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- 加载顺序：特效引擎 -> 穿透桥接 -> 主逻辑 -->
+  <script src="js/effects.js"></script>
+  <script src="js/clickthrough.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
